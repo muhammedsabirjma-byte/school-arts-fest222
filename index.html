@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>School Arts Fest</title>
+
+<style>
+:root{
+  --green:#176b2c;
+  --green2:#0f5120;
+  --red:#c62828;
+  --blue:#1565c0;
+  --gold:#b77900;
+  --bg:#f3f5f7;
+  --card:#fff;
+  --text:#18202a;
+  --muted:#667085;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+  margin:3px;
+  min-height:46px;
+  touch-action:manipulation;
+}
+
+button.red{background:var(--red)}
+button.blue{background:var(--blue)}
+button.gold{background:var(--gold)}
+button.gray{background:#475467}
+button.light{
+  background:#e9eef0;
+  color:#18202a;
+}
+
+input,select,textarea{
+  width:100%;
+  min-height:52px;
+  padding:14px;
+  border:2px solid #ccd2d8;
+  border-radius:10px;
+  background:#fff;
+  color:#18202a;
+  -webkit-appearance:none;
+  appearance:none;
+  font-size:17px;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:3px solid #176b2c33;
+  border-color:var(--green);
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin:12px 0 6px;
+}
+
+.top{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.brand{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:52px;
+  height:52px;
+  border-radius:12px;
+  background:#ffffff22;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.brand h1{
+  margin:0;
+  font-size:20px;
+}
+
+.brand small{
+  opacity:.85;
+}
+
+.wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:14px;
+}
+
+.login{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:linear-gradient(135deg,#e0f4e5,#f4f6f7);
+}
+
+.loginbox{
+  width:100%;
+  max-width:500px;
+  background:white;
+  padding:26px;
+  border-radius:20px;
+  box-shadow:0 15px 50px #0002;
+}
+
+.center{text-align:center}
+
+.roleButtons{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin:12px 0;
+}
+
+.roleButtons button{
+  background:#e7ecee;
+  color:#18202a;
+  font-size:14px;
+}
+
+.roleButtons button.active{
+  background:var(--green);
+  color:white;
+}
+
+.codeBox{
+  margin-top:15px;
+  padding:15px;
+  background:#f5f8f6;
+  border:1px solid #dbe7de;
+  border-radius:12px;
+}
+
+.codeInput{
+  text-align:center;
+  font-size:24px !important;
+  letter-spacing:5px;
+  font-weight:bold;
+  min-height:58px !important;
+}
+
+.info{
+  padding:12px;
+  margin-top:10px;
+  background:#f1f7f2;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 4px 18px #00000012;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.nav{
+  display:flex;
+  gap:7px;
+  overflow:auto;
+  padding:5px 0 12px;
+  position:sticky;
+  top:76px;
+  background:var(--bg);
+  z-index:10;
+}
+
+.nav button{
+  white-space:nowrap;
+  background:#e3e8eb;
+  color:#25313d;
+}
+
+.nav button.active{
+  background:var(--green);
+  color:white;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.listItem{
+  padding:13px;
+  border:1px solid #e1e5e8;
+  border-radius:10px;
+  margin:8px 0;
+  background:#fafafa;
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#e9eef0;
+  font-size:12px;
+  margin:3px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:18px;
+  background:#18202a;
+  color:white;
+  padding:13px 18px;
+  border-radius:10px;
+  z-index:200;
+  max-width:90%;
+  text-align:center;
+}
+
+.dangerBox{
+  background:#fff2f2;
+  border:1px solid #f3b5b5;
+  padding:12px;
+  border-radius:10px;
+}
+
+@media(max-width:700px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .roleButtons{
+    grid-template-columns:1fr;
+  }
+
+  .loginbox{
+    padding:20px;
+  }
+
+  .top{
+    padding:9px;
+  }
+
+  .brand h1{
+    font-size:17px;
+  }
+
+  .nav{
+    top:69px;
+  }
+
+  button{
+    min-height:48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login">
+
+  <div class="loginbox">
+
+    <div class="center">
+      <div class="logo" style="margin:auto">🏆</div>
+      <h1 id="loginSchool">School Arts Fest</h1>
+      <p class="muted">Competition Management System</p>
+    </div>
+
+    <div class="roleButtons">
+
+      <button id="officialRoleBtn"
+              class="active"
+              onclick="selectRole('official')">
+        Official Team
+      </button>
+
+      <button id="leaderRoleBtn"
+              onclick="selectRole('leader')">
+        Group Leader
+      </button>
+
+      <button id="participantRoleBtn"
+              onclick="selectRole('participant')">
+        Participant
+      </button>
+
+    </div>
+
+    <div id="loginFields"></div>
+
+    <button id="loginButton"
+            style="width:100%;margin-top:15px"
+            onclick="login()">
+      Login
+    </button>
+
+    <div id="loginHelp"
+         class="muted"
+         style="font-size:12px;margin-top:12px;text-align:center">
+    </div>
+
+  </div>
+</div>
+
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+<header class="top">
+
+  <div class="brand">
+
+    <div class="logo">🏆</div>
+
+    <div>
+      <h1 id="brandSchool">School Arts Fest</h1>
+      <small id="brandEvent">Annual Arts Fest</small>
+    </div>
+
+    <div style="margin-left:auto">
+      <button class="light" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+
+</header>
+
+<div class="wrap">
+
+  <div id="nav" class="nav"></div>
+
+  <div id="content"></div>
+
+</div>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+
+<script>
+
+/* =========================================================
+   DATABASE
+========================================================= */
+
+const KEY="SCHOOL_ARTS_FEST_COMPLETE_V1";
+
+const defaultDB={
+
+  settings:{
+    schoolName:"School Arts Fest",
+    eventName:"Annual Arts Fest",
+
+    /* Official Team PIN */
+    officialPin:"1234",
+
+    categories:[
+      "Sub Junior",
+      "Junior",
+      "Senior"
+    ],
+
+    genders:[
+      "Girls",
+      "Boys",
+      "Both"
+    ],
+
+    points:{
+      1:5,
+      2:3,
+      3:1
+    },
+
+    publish:false
+  },
+
+  /* ANY NUMBER OF GROUPS CAN BE ADDED */
+  groups:[
+    {
+      id:"g1",
+      name:"Group 1",
+      password:"12345"
+    },
+
+    {
+      id:"g2",
+      name:"Group 2",
+      password:"123456"
+    }
+  ],
+
+  students:[],
+  competitions:[],
+  registrations:[],
+  marks:[],
+  results:[]
+};
+
+
+/* =========================================================
+   GLOBALS
+========================================================= */
+
+let db=loadDB();
+
+let session=null;
+
+let currentRole="official";
+
+
+/* =========================================================
+   BASIC FUNCTIONS
+========================================================= */
+
+function $(id){
+  return document.getElementById(id);
+}
+
+
+function uid(){
+  return "id_"+Math.random().toString(36).substring(2)+Date.now();
+}
+
+
+function cloneDefault(){
+  return JSON.parse(JSON.stringify(defaultDB));
+}
+
+
+function loadDB(){
+
+  try{
+
+    const saved=localStorage.getItem(KEY);
+
+    if(saved){
+
+      const data=JSON.parse(saved);
+
+      const d=cloneDefault();
+
+      d.settings={
+        ...d.settings,
+        ...(data.settings||{})
+      };
+
+      if(Array.isArray(data.groups))
+        d.groups=data.groups;
+
+      if(Array.isArray(data.students))
+        d.students=data.students;
+
+      if(Array.isArray(data.competitions))
+        d.competitions=data.competitions;
+
+      if(Array.isArray(data.registrations))
+        d.registrations=data.registrations;
+
+      if(Array.isArray(data.marks))
+        d.marks=data.marks;
+
+      if(Array.isArray(data.results))
+        d.results=data.results;
+
+      return d;
+    }
+
+  }catch(e){
+
+    console.log("Database load error",e);
+
+  }
+
+  return cloneDefault();
+}
+
+
+function saveDB(){
+
+  try{
+
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(db)
+    );
+
+  }catch(e){
+
+    toast("Could not save data");
+
+  }
+}
+
+
+function esc(value){
+
+  return String(value??"")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+function toast(message){
+
+  const t=$("toast");
+
+  t.textContent=message;
+
+  t.classList.remove("hidden");
+
+  setTimeout(()=>{
+    t.classList.add("hidden");
+  },2500);
+
+}
+
+
+/* =========================================================
+   LOGIN ROLE
+========================================================= */
+
+function selectRole(role){
+
+  currentRole=role;
+
+  $("officialRoleBtn").classList.toggle(
+    "active",
+    role==="official"
+  );
+
+  $("leaderRoleBtn").classList.toggle(
+    "active",
+    role==="leader"
+  );
+
+  $("participantRoleBtn").classList.toggle(
+    "active",
+    role==="participant"
+  );
+
+  renderLoginFields();
+
+}
+
+
+/* =========================================================
+   LOGIN FIELDS
+========================================================= */
+
+function renderLoginFields(){
+
+  const box=$("loginFields");
+
+  if(currentRole==="official"){
+
+    box.innerHTML=`
+
+      <div class="codeBox">
+
+        <label for="officialPinInput">
+          Official Team PIN
+        </label>
+
+        <input
+          id="officialPinInput"
+          class="codeInput"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="ENTER PIN"
+          maxlength="30"
+        >
+
+        <div class="info">
+          Official Team login requires the Official PIN.
+          After login, the Official Team can change this PIN.
+        </div>
+
+      </div>
+
+    `;
+
+    $("loginHelp").innerHTML=
+      "Current default Official PIN: <b>1234</b>";
+
+  }
+
+
+  else if(currentRole==="leader"){
+
+    let options="";
+
+    if(db.groups.length===0){
+
+      options=`
+        <option value="">
+          No groups available
+        </option>
+      `;
+
+    }else{
+
+      options=db.groups.map(g=>`
+
+        <option value="${esc(g.id)}">
+          ${esc(g.name)}
+        </option>
+
+      `).join("");
+
+    }
+
+
+    box.innerHTML=`
+
+      <div class="codeBox">
+
+        <label for="groupSelect">
+          Select Group
+        </label>
+
+        <select id="groupSelect">
+          ${options}
+        </select>
+
+
+        <label for="groupPinInput">
+          Group Code / Password
+        </label>
+
+        <input
+          id="groupPinInput"
+          class="codeInput"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="ENTER GROUP CODE"
+          maxlength="30"
+        >
+
+        <div class="info">
+          Enter the code belonging to the selected group.
+          A group leader can edit only that group's information.
+        </div>
+
+      </div>
+
+    `;
+
+    $("loginHelp").textContent=
+      "Group leaders must enter their group code.";
+
+  }
+
+
+  else{
+
+    box.innerHTML=`
+
+      <div class="codeBox">
+
+        <div class="info">
+
+          <b>Participant Access</b>
+
+          <br><br>
+
+          No Student ID.
+
+          <br>
+
+          No password.
+
+          <br>
+
+          No code.
+
+          <br><br>
+
+          Click <b>Login</b> and enter directly.
+
+        </div>
+
+      </div>
+
+    `;
+
+    $("loginHelp").textContent=
+      "Participant access is completely open.";
+
+  }
+
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function login(){
+
+  /* OFFICIAL */
+  if(currentRole==="official"){
+
+    const input=$("officialPinInput");
+
+    const pin=input ? input.value.trim() : "";
+
+    if(!pin){
+
+      toast("Please enter Official PIN");
+
+      if(input) input.focus();
+
+      return;
+    }
+
+
+    if(pin!==String(db.settings.officialPin)){
+
+      toast("Wrong Official PIN");
+
+      if(input){
+
+        input.value="";
+
+        input.focus();
+
+      }
+
+      return;
+    }
+
+
+    session={
+      role:"official"
+    };
+
+  }
+
+
+  /* GROUP LEADER */
+  else if(currentRole==="leader"){
+
+    const groupSelect=$("groupSelect");
+
+    const pinInput=$("groupPinInput");
+
+    const gid=groupSelect ? groupSelect.value : "";
+
+    const pin=pinInput ? pinInput.value.trim() : "";
+
+    if(!gid){
+
+      toast("Please select a group");
+
+      return;
+    }
+
+
+    if(!pin){
+
+      toast("Please enter Group Code");
+
+      if(pinInput) pinInput.focus();
+
+      return;
+    }
+
+
+    const group=db.groups.find(
+      g=>g.id===gid
+    );
+
+
+    if(!group){
+
+      toast("Group not found");
+
+      return;
+    }
+
+
+    if(String(group.password)!==pin){
+
+      toast("Wrong Group Code");
+
+      if(pinInput){
+
+        pinInput.value="";
+
+        pinInput.focus();
+
+      }
+
+      return;
+    }
+
+
+    session={
+      role:"leader",
+      groupId:gid
+    };
+
+  }
+
+
+  /* PARTICIPANT */
+  else{
+
+    session={
+      role:"participant"
+    };
+
+  }
+
+
+  $("loginScreen").classList.add("hidden");
+
+  $("app").classList.remove("hidden");
+
+  renderApp();
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout(){
+
+  session=null;
+
+  $("app").classList.add("hidden");
+
+  $("loginScreen").classList.remove("hidden");
+
+  selectRole("official");
+
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+function renderApp(){
+
+  const nav=$("nav");
+
+  if(session.role==="official"){
+
+    nav.innerHTML=`
+
+      <button class="active"
+              onclick="showPage('dashboard',this)">
+        Dashboard
+      </button>
+
+      <button onclick="showPage('groups',this)">
+        Groups
+      </button>
+
+      <button onclick="showPage('security',this)">
+        Passwords / Codes
+      </button>
+
+      <button onclick="showPage('settings',this)">
+        Settings
+      </button>
+
+    `;
+
+    showPage("dashboard",nav.children[0]);
+
+  }
+
+
+  else if(session.role==="leader"){
+
+    nav.innerHTML=`
+
+      <button class="active"
+              onclick="showPage('leader',this)">
+        My Group
+      </button>
+
+      <button onclick="showPage('leaderSecurity',this)">
+        Change Group Code
+      </button>
+
+    `;
+
+    showPage("leader",nav.children[0]);
+
+  }
+
+
+  else{
+
+    nav.innerHTML=`
+
+      <button class="active"
+              onclick="showPage('participant',this)">
+        Participate
+      </button>
+
+    `;
+
+    showPage("participant",nav.children[0]);
+
+  }
+
+
+  brand();
+
+}
+
+
+/* =========================================================
+   PAGES
+========================================================= */
+
+function showPage(page,button){
+
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  if(button)
+    button.classList.add("active");
+
+
+  const c=$("content");
+
+
+  /* DASHBOARD */
+  if(page==="dashboard"){
+
+    c.innerHTML=`
+
+      <div class="card">
+
+        <h2>Official Dashboard</h2>
+
+        <p>
+          Welcome to the Official Team.
+        </p>
+
+        <p class="muted">
+          Official Team has administration access.
+        </p>
+
+      </div>
+
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Groups</h3>
+          <h2>${db.groups.length}</h2>
+        </div>
+
+        <div class="card">
+          <h3>Participants</h3>
+          <h2>${db.students.length}</h2>
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* GROUP MANAGEMENT */
+  else if(page==="groups"){
+
+    renderGroups();
+
+  }
+
+
+  /* SECURITY */
+  else if(page==="security"){
+
+    renderOfficialSecurity();
+
+  }
+
+
+  /* SETTINGS */
+  else if(page==="settings"){
+
+    c.innerHTML=`
+
+      <div class="card">
+
+        <h2>General Settings</h2>
+
+        <label>School Name</label>
+
+        <input
+          id="schoolNameInput"
+          value="${esc(db.settings.schoolName)}"
+        >
+
+        <label>Event Name</label>
+
+        <input
+          id="eventNameInput"
+          value="${esc(db.settings.eventName)}"
+        >
+
+        <button
+          onclick="saveGeneralSettings()">
+          Save Settings
+        </button>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* LEADER */
+  else if(page==="leader"){
+
+    const group=db.groups.find(
+      g=>g.id===session.groupId
+    );
+
+    if(!group){
+
+      c.innerHTML=`
+        <div class="card">
+          <h2>Group not found</h2>
+        </div>
+      `;
+
+      return;
+    }
+
+
+    c.innerHTML=`
+
+      <div class="card">
+
+        <h2>${esc(group.name)}</h2>
+
+        <p>
+          You are logged in as
+          <b>GROUP LEADER</b>.
+        </p>
+
+        <div class="info">
+          Only this group's information can be edited
+          from this login.
+        </div>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>Group Information</h3>
+
+        <label>Group Name</label>
+
+        <input
+          id="myGroupName"
+          value="${esc(group.name)}"
+        >
+
+        <button
+          onclick="saveMyGroupName()">
+          Save Group Name
+        </button>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* LEADER SECURITY */
+  else if(page==="leaderSecurity"){
+
+    renderLeaderSecurity();
+
+  }
+
+
+  /* PARTICIPANT */
+  else if(page==="participant"){
+
+    c.innerHTML=`
+
+      <div class="card">
+
+        <h2>Participant Area</h2>
+
+        <p>
+          You entered without Student ID,
+          password or code.
+        </p>
+
+        <div class="info">
+          Participant access is open to everyone.
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   GROUPS
+========================================================= */
+
+function renderGroups(){
+
+  let html=`
+
+    <div class="card">
+
+      <h2>Add New Group</h2>
+
+      <label>Group Name</label>
+
+      <input
+        id="newGroupName"
+        placeholder="Example: Group 3"
+      >
+
+      <label>Group Code</label>
+
+      <input
+        id="newGroupPassword"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="Enter Group Code"
+      >
+
+      <button
+        class="blue"
+        onclick="addGroup()">
+        + Add Group
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <h2>All Groups</h2>
+
+  `;
+
+
+  if(db.groups.length===0){
+
+    html+=`
+      <p class="muted">
+        No groups added yet.
+      </p>
+    `;
+
+  }
+
+
+  db.groups.forEach((g,index)=>{
+
+    html+=`
+
+      <div class="listItem">
+
+        <b>${esc(g.name)}</b>
+
+        <br>
+
+        <span class="badge">
+          Group ${index+1}
+        </span>
+
+        <br><br>
+
+        <button
+          onclick="changeGroupCode('${g.id}')">
+          Change Code
+        </button>
+
+        <button
+          class="red"
+          onclick="deleteGroup('${g.id}')">
+          Delete
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+
+  html+=`</div>`;
+
+  $("content").innerHTML=html;
+
+}
+
+
+/* =========================================================
+   ADD GROUP
+========================================================= */
+
+function addGroup(){
+
+  const name=$("newGroupName").value.trim();
+
+  const password=$("newGroupPassword").value.trim();
+
+
+  if(!name){
+
+    toast("Enter Group Name");
+
+    $("newGroupName").focus();
+
+    return;
+  }
+
+
+  if(!password){
+
+    toast("Enter Group Code");
+
+    $("newGroupPassword").focus();
+
+    return;
+  }
+
+
+  db.groups.push({
+
+    id:uid(),
+
+    name:name,
+
+    password:password
+
+  });
+
+
+  saveDB();
+
+  toast("Group added successfully");
+
+  renderGroups();
+
+}
+
+
+/* =========================================================
+   CHANGE GROUP CODE - OFFICIAL
+===============================================
