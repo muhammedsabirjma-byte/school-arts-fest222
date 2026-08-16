@@ -1,1339 +1,402 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Arts Fest Management System</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #06b6d4;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
 
-<title>School Arts Fest</title>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
 
-<style>
-:root{
-  --green:#176b2c;
-  --green2:#0f5120;
-  --red:#c62828;
-  --blue:#1565c0;
-  --gold:#b77900;
-  --bg:#f3f5f7;
-  --card:#fff;
-  --text:#18202a;
-  --muted:#667085;
-}
+        /* Sidebar Styles */
+        .sidebar { width: 260px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100; }
+        .sidebar-header { padding: 20px; background: var(--primary); color: white; text-align: center; }
+        .sidebar-header h2 { font-size: 1.2rem; }
+        .role-badge { display: inline-block; padding: 3px 8px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; font-size: 0.8rem; margin-top: 5px; }
+        .nav-links { list-style: none; padding: 10px 0; flex-grow: 1; overflow-y: auto; }
+        .nav-links li a { display: flex; align-items: center; padding: 12px 20px; color: var(--text); text-decoration: none; transition: 0.2s; font-weight: 500; }
+        .nav-links li a:hover, .nav-links li a.active { background: #e0e7ff; color: var(--primary); border-left: 4px solid var(--primary); }
+        .logout-btn { padding: 15px 20px; background: #fee2e2; color: var(--danger); border: none; text-align: left; width: 100%; cursor: pointer; font-weight: bold; }
 
-*{
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
+        /* Main Content */
+        .main-content { margin-left: 260px; flex-grow: 1; padding: 30px; max-width: 1200px; }
+        .card { background: var(--surface); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card h3 { margin-bottom: 15px; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
 
-html,body{
-  margin:0;
-  padding:0;
-  width:100%;
-  min-height:100%;
-}
+        /* Forms & Inputs */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 5px; font-size: 0.9rem; font-weight: 600; }
+        .form-group input, .form-group select { padding: 10px; border: 1px solid var(--border); border-radius: 5px; outline: none; }
 
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
+        .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; background: var(--primary); transition: 0.2s; }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-danger { background: var(--danger); }
+        .btn-success { background: var(--success); }
 
-button,input,select,textarea{
-  font:inherit;
-}
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f1f5f9; }
 
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  background:var(--green);
-  color:white;
-  cursor:pointer;
-  margin:3px;
-  min-height:46px;
-  touch-action:manipulation;
-}
+        /* Login Screen */
+        .login-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .login-card { background: white; padding: 30px; border-radius: 10px; width: 350px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .login-card h2 { text-align: center; margin-bottom: 20px; color: var(--primary); }
 
-button.red{background:var(--red)}
-button.blue{background:var(--blue)}
-button.gold{background:var(--gold)}
-button.gray{background:#475467}
-button.light{
-  background:#e9eef0;
-  color:#18202a;
-}
+        /* Result Poster Design */
+        .poster-wrapper { background: white; border: 8px solid var(--primary); padding: 30px; margin: 20px 0; border-radius: 12px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .poster-header { border-bottom: 2px dashed var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
+        .poster-header h1 { color: var(--primary-dark); text-transform: uppercase; letter-spacing: 1px; }
+        .poster-header h2 { color: var(--secondary); margin-top: 5px; font-size: 1.2rem; }
+        .poster-body { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-bottom: 20px; }
+        .poster-item { background: #f8fafc; padding: 10px; border-radius: 6px; border-left: 4px solid var(--primary); }
+        .poster-item span { display: block; font-size: 0.8rem; color: #64748b; font-weight: bold; }
+        .poster-item strong { font-size: 1.1rem; color: var(--text); }
+        .poster-winner { grid-column: span 2; background: #f0fdf4; border-left: 4px solid var(--success); padding: 15px; text-align: center; }
+        .poster-winner strong { font-size: 1.5rem; color: #15803d; }
 
-input,select,textarea{
-  width:100%;
-  min-height:52px;
-  padding:14px;
-  border:2px solid #ccd2d8;
-  border-radius:10px;
-  background:#fff;
-  color:#18202a;
-  -webkit-appearance:none;
-  appearance:none;
-  font-size:17px;
-}
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding: 15px; }
+        }
 
-input:focus,select:focus,textarea:focus{
-  outline:3px solid #176b2c33;
-  border-color:var(--green);
-}
-
-label{
-  display:block;
-  font-weight:bold;
-  font-size:14px;
-  margin:12px 0 6px;
-}
-
-.top{
-  background:linear-gradient(135deg,var(--green),var(--green2));
-  color:white;
-  padding:12px;
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-
-.brand{
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo{
-  width:52px;
-  height:52px;
-  border-radius:12px;
-  background:#ffffff22;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:27px;
-  overflow:hidden;
-  flex-shrink:0;
-}
-
-.brand h1{
-  margin:0;
-  font-size:20px;
-}
-
-.brand small{
-  opacity:.85;
-}
-
-.wrap{
-  max-width:1200px;
-  margin:auto;
-  padding:14px;
-}
-
-.login{
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:linear-gradient(135deg,#e0f4e5,#f4f6f7);
-}
-
-.loginbox{
-  width:100%;
-  max-width:500px;
-  background:white;
-  padding:26px;
-  border-radius:20px;
-  box-shadow:0 15px 50px #0002;
-}
-
-.center{text-align:center}
-
-.roleButtons{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  margin:12px 0;
-}
-
-.roleButtons button{
-  background:#e7ecee;
-  color:#18202a;
-  font-size:14px;
-}
-
-.roleButtons button.active{
-  background:var(--green);
-  color:white;
-}
-
-.codeBox{
-  margin-top:15px;
-  padding:15px;
-  background:#f5f8f6;
-  border:1px solid #dbe7de;
-  border-radius:12px;
-}
-
-.codeInput{
-  text-align:center;
-  font-size:24px !important;
-  letter-spacing:5px;
-  font-weight:bold;
-  min-height:58px !important;
-}
-
-.info{
-  padding:12px;
-  margin-top:10px;
-  background:#f1f7f2;
-  border-radius:10px;
-  font-size:14px;
-}
-
-.card{
-  background:white;
-  border-radius:15px;
-  padding:18px;
-  margin-bottom:14px;
-  box-shadow:0 4px 18px #00000012;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.nav{
-  display:flex;
-  gap:7px;
-  overflow:auto;
-  padding:5px 0 12px;
-  position:sticky;
-  top:76px;
-  background:var(--bg);
-  z-index:10;
-}
-
-.nav button{
-  white-space:nowrap;
-  background:#e3e8eb;
-  color:#25313d;
-}
-
-.nav button.active{
-  background:var(--green);
-  color:white;
-}
-
-.hidden{
-  display:none !important;
-}
-
-.muted{
-  color:var(--muted);
-}
-
-.listItem{
-  padding:13px;
-  border:1px solid #e1e5e8;
-  border-radius:10px;
-  margin:8px 0;
-  background:#fafafa;
-}
-
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#e9eef0;
-  font-size:12px;
-  margin:3px;
-}
-
-.toast{
-  position:fixed;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:18px;
-  background:#18202a;
-  color:white;
-  padding:13px 18px;
-  border-radius:10px;
-  z-index:200;
-  max-width:90%;
-  text-align:center;
-}
-
-.dangerBox{
-  background:#fff2f2;
-  border:1px solid #f3b5b5;
-  padding:12px;
-  border-radius:10px;
-}
-
-@media(max-width:700px){
-  .grid{
-    grid-template-columns:1fr;
-  }
-
-  .roleButtons{
-    grid-template-columns:1fr;
-  }
-
-  .loginbox{
-    padding:20px;
-  }
-
-  .top{
-    padding:9px;
-  }
-
-  .brand h1{
-    font-size:17px;
-  }
-
-  .nav{
-    top:69px;
-  }
-
-  button{
-    min-height:48px;
-  }
-}
-</style>
+        .leaderboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .group-card { background: white; padding: 20px; border-radius: 8px; text-align: center; border-top: 5px solid var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .group-card h3 { font-size: 1.2rem; color: var(--text); }
+        .group-card .points { font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-top: 10px; }
+        
+        .chest-tag { background: #e0e7ff; color: var(--primary); font-weight: bold; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--primary); }
+    </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="login">
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="login-overlay">
+        <div class="login-card">
+            <h2>Arts Fest Login</h2>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Select Role</label>
+                <select id="login-role" onchange="toggleLoginFields()">
+                    <option value="official">Official Team</option>
+                    <option value="group_leader">Group Leader</option>
+                    <option value="participant">Participant</option>
+                </select>
+            </div>
 
-  <div class="loginbox">
+            <div id="group-select-field" class="form-group" style="margin-bottom: 15px; display: none;">
+                <label>Select Group</label>
+                <select id="login-group"></select>
+            </div>
 
-    <div class="center">
-      <div class="logo" style="margin:auto">🏆</div>
-      <h1 id="loginSchool">School Arts Fest</h1>
-      <p class="muted">Competition Management System</p>
+            <div id="password-field" class="form-group" style="margin-bottom: 20px;">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Enter password">
+            </div>
+
+            <button class="btn" style="width: 100%;" onclick="handleLogin()">Login</button>
+        </div>
     </div>
 
-    <div class="roleButtons">
-
-      <button id="officialRoleBtn"
-              class="active"
-              onclick="selectRole('official')">
-        Official Team
-      </button>
-
-      <button id="leaderRoleBtn"
-              onclick="selectRole('leader')">
-        Group Leader
-      </button>
-
-      <button id="participantRoleBtn"
-              onclick="selectRole('participant')">
-        Participant
-      </button>
-
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>School Arts Fest</h2>
+            <div id="user-badge" class="role-badge">Guest</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" onclick="showPage('points-page')">🏆 Group Points</a></li>
+            <li><a href="#" onclick="showPage('results-page')">📜 Published Results</a></li>
+            <li class="official-only"><a href="#" onclick="showPage('categories-page')">🏷️ Categories</a></li>
+            <li class="official-only"><a href="#" onclick="showPage('groups-page')">🚩 Manage Groups</a></li>
+            <li class="official-only"><a href="#" onclick="showPage('competitions-page')">🎭 Competitions</a></li>
+            <li class="admin-group-only"><a href="#" onclick="showPage('students-page')">👨‍🎓 Students & Chest No</a></li>
+            <li class="group-only"><a href="#" onclick="showPage('registration-page')">📝 Registration</a></li>
+            <li class="official-only"><a href="#" onclick="showPage('marks-page')">📊 Participant List & Marks</a></li>
+        </ul>
+        <button class="logout-btn" onclick="logout()">Logout / Switch Role</button>
     </div>
 
-    <div id="loginFields"></div>
-
-    <button id="loginButton"
-            style="width:100%;margin-top:15px"
-            onclick="login()">
-      Login
-    </button>
-
-    <div id="loginHelp"
-         class="muted"
-         style="font-size:12px;margin-top:12px;text-align:center">
-    </div>
-
-  </div>
-</div>
-
-
-<!-- APP -->
-<div id="app" class="hidden">
-
-<header class="top">
-
-  <div class="brand">
-
-    <div class="logo">🏆</div>
-
-    <div>
-      <h1 id="brandSchool">School Arts Fest</h1>
-      <small id="brandEvent">Annual Arts Fest</small>
-    </div>
-
-    <div style="margin-left:auto">
-      <button class="light" onclick="logout()">Logout</button>
-    </div>
-
-  </div>
-
-</header>
-
-<div class="wrap">
-
-  <div id="nav" class="nav"></div>
-
-  <div id="content"></div>
-
-</div>
-
-</div>
-
-<div id="toast" class="toast hidden"></div>
-
-
-<script>
-
-/* =========================================================
-   DATABASE
-========================================================= */
-
-const KEY="SCHOOL_ARTS_FEST_COMPLETE_V1";
-
-const defaultDB={
-
-  settings:{
-    schoolName:"School Arts Fest",
-    eventName:"Annual Arts Fest",
-
-    /* Official Team PIN */
-    officialPin:"1234",
-
-    categories:[
-      "Sub Junior",
-      "Junior",
-      "Senior"
-    ],
-
-    genders:[
-      "Girls",
-      "Boys",
-      "Both"
-    ],
-
-    points:{
-      1:5,
-      2:3,
-      3:1
-    },
-
-    publish:false
-  },
-
-  /* ANY NUMBER OF GROUPS CAN BE ADDED */
-  groups:[
-    {
-      id:"g1",
-      name:"Group 1",
-      password:"12345"
-    },
-
-    {
-      id:"g2",
-      name:"Group 2",
-      password:"123456"
-    }
-  ],
-
-  students:[],
-  competitions:[],
-  registrations:[],
-  marks:[],
-  results:[]
-};
-
-
-/* =========================================================
-   GLOBALS
-========================================================= */
-
-let db=loadDB();
-
-let session=null;
-
-let currentRole="official";
-
-
-/* =========================================================
-   BASIC FUNCTIONS
-========================================================= */
-
-function $(id){
-  return document.getElementById(id);
-}
-
-
-function uid(){
-  return "id_"+Math.random().toString(36).substring(2)+Date.now();
-}
-
-
-function cloneDefault(){
-  return JSON.parse(JSON.stringify(defaultDB));
-}
-
-
-function loadDB(){
-
-  try{
-
-    const saved=localStorage.getItem(KEY);
-
-    if(saved){
-
-      const data=JSON.parse(saved);
-
-      const d=cloneDefault();
-
-      d.settings={
-        ...d.settings,
-        ...(data.settings||{})
-      };
-
-      if(Array.isArray(data.groups))
-        d.groups=data.groups;
-
-      if(Array.isArray(data.students))
-        d.students=data.students;
-
-      if(Array.isArray(data.competitions))
-        d.competitions=data.competitions;
-
-      if(Array.isArray(data.registrations))
-        d.registrations=data.registrations;
-
-      if(Array.isArray(data.marks))
-        d.marks=data.marks;
-
-      if(Array.isArray(data.results))
-        d.results=data.results;
-
-      return d;
-    }
-
-  }catch(e){
-
-    console.log("Database load error",e);
-
-  }
-
-  return cloneDefault();
-}
-
-
-function saveDB(){
-
-  try{
-
-    localStorage.setItem(
-      KEY,
-      JSON.stringify(db)
-    );
-
-  }catch(e){
-
-    toast("Could not save data");
-
-  }
-}
-
-
-function esc(value){
-
-  return String(value??"")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-
-}
-
-
-function toast(message){
-
-  const t=$("toast");
-
-  t.textContent=message;
-
-  t.classList.remove("hidden");
-
-  setTimeout(()=>{
-    t.classList.add("hidden");
-  },2500);
-
-}
-
-
-/* =========================================================
-   LOGIN ROLE
-========================================================= */
-
-function selectRole(role){
-
-  currentRole=role;
-
-  $("officialRoleBtn").classList.toggle(
-    "active",
-    role==="official"
-  );
-
-  $("leaderRoleBtn").classList.toggle(
-    "active",
-    role==="leader"
-  );
-
-  $("participantRoleBtn").classList.toggle(
-    "active",
-    role==="participant"
-  );
-
-  renderLoginFields();
-
-}
-
-
-/* =========================================================
-   LOGIN FIELDS
-========================================================= */
-
-function renderLoginFields(){
-
-  const box=$("loginFields");
-
-  if(currentRole==="official"){
-
-    box.innerHTML=`
-
-      <div class="codeBox">
-
-        <label for="officialPinInput">
-          Official Team PIN
-        </label>
-
-        <input
-          id="officialPinInput"
-          class="codeInput"
-          type="password"
-          inputmode="numeric"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-          placeholder="ENTER PIN"
-          maxlength="30"
-        >
-
-        <div class="info">
-          Official Team login requires the Official PIN.
-          After login, the Official Team can change this PIN.
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+
+        <!-- 1. GROUP POINTS PAGE -->
+        <div id="points-page" class="page">
+            <div class="card">
+                <h3>🏆 Group Leaderboard</h3>
+                <div id="leaderboard-grid" class="leaderboard"></div>
+            </div>
         </div>
 
-      </div>
-
-    `;
-
-    $("loginHelp").innerHTML=
-      "Current default Official PIN: <b>1234</b>";
-
-  }
-
-
-  else if(currentRole==="leader"){
-
-    let options="";
-
-    if(db.groups.length===0){
-
-      options=`
-        <option value="">
-          No groups available
-        </option>
-      `;
-
-    }else{
-
-      options=db.groups.map(g=>`
-
-        <option value="${esc(g.id)}">
-          ${esc(g.name)}
-        </option>
-
-      `).join("");
-
-    }
-
-
-    box.innerHTML=`
-
-      <div class="codeBox">
-
-        <label for="groupSelect">
-          Select Group
-        </label>
-
-        <select id="groupSelect">
-          ${options}
-        </select>
-
-
-        <label for="groupPinInput">
-          Group Code / Password
-        </label>
-
-        <input
-          id="groupPinInput"
-          class="codeInput"
-          type="password"
-          inputmode="numeric"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-          placeholder="ENTER GROUP CODE"
-          maxlength="30"
-        >
-
-        <div class="info">
-          Enter the code belonging to the selected group.
-          A group leader can edit only that group's information.
+        <!-- 2. PUBLISHED RESULTS PAGE -->
+        <div id="results-page" class="page" style="display:none;">
+            <div class="card no-print">
+                <h3>📜 Search Published Results</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Search Category</label>
+                        <select id="search-category-select">
+                            <option value="">-- All Categories --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="renderPublishedResults()">Search Results</button>
+                    </div>
+                </div>
+            </div>
+            <div id="results-poster-container"></div>
         </div>
 
-      </div>
-
-    `;
-
-    $("loginHelp").textContent=
-      "Group leaders must enter their group code.";
-
-  }
-
-
-  else{
-
-    box.innerHTML=`
-
-      <div class="codeBox">
-
-        <div class="info">
-
-          <b>Participant Access</b>
-
-          <br><br>
-
-          No Student ID.
-
-          <br>
-
-          No password.
-
-          <br>
-
-          No code.
-
-          <br><br>
-
-          Click <b>Login</b> and enter directly.
-
+        <!-- 3. CATEGORIES PAGE (OFFICIAL ONLY) -->
+        <div id="categories-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Add New Category</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Category Name</label>
+                        <input type="text" id="cat-name" placeholder="e.g. Sub Junior, Senior">
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="addCategory()">Save Category</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Existing Categories</h3>
+                <table>
+                    <thead><tr><th>Category Name</th><th>Action</th></tr></thead>
+                    <tbody id="category-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
-      </div>
-
-    `;
-
-    $("loginHelp").textContent=
-      "Participant access is completely open.";
-
-  }
-
-}
-
-
-/* =========================================================
-   LOGIN
-========================================================= */
-
-function login(){
-
-  /* OFFICIAL */
-  if(currentRole==="official"){
-
-    const input=$("officialPinInput");
-
-    const pin=input ? input.value.trim() : "";
-
-    if(!pin){
-
-      toast("Please enter Official PIN");
-
-      if(input) input.focus();
-
-      return;
-    }
-
-
-    if(pin!==String(db.settings.officialPin)){
-
-      toast("Wrong Official PIN");
-
-      if(input){
-
-        input.value="";
-
-        input.focus();
-
-      }
-
-      return;
-    }
-
-
-    session={
-      role:"official"
-    };
-
-  }
-
-
-  /* GROUP LEADER */
-  else if(currentRole==="leader"){
-
-    const groupSelect=$("groupSelect");
-
-    const pinInput=$("groupPinInput");
-
-    const gid=groupSelect ? groupSelect.value : "";
-
-    const pin=pinInput ? pinInput.value.trim() : "";
-
-    if(!gid){
-
-      toast("Please select a group");
-
-      return;
-    }
-
-
-    if(!pin){
-
-      toast("Please enter Group Code");
-
-      if(pinInput) pinInput.focus();
-
-      return;
-    }
-
-
-    const group=db.groups.find(
-      g=>g.id===gid
-    );
-
-
-    if(!group){
-
-      toast("Group not found");
-
-      return;
-    }
-
-
-    if(String(group.password)!==pin){
-
-      toast("Wrong Group Code");
-
-      if(pinInput){
-
-        pinInput.value="";
-
-        pinInput.focus();
-
-      }
-
-      return;
-    }
-
-
-    session={
-      role:"leader",
-      groupId:gid
-    };
-
-  }
-
-
-  /* PARTICIPANT */
-  else{
-
-    session={
-      role:"participant"
-    };
-
-  }
-
-
-  $("loginScreen").classList.add("hidden");
-
-  $("app").classList.remove("hidden");
-
-  renderApp();
-
-}
-
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
-function logout(){
-
-  session=null;
-
-  $("app").classList.add("hidden");
-
-  $("loginScreen").classList.remove("hidden");
-
-  selectRole("official");
-
-}
-
-
-/* =========================================================
-   APP
-========================================================= */
-
-function renderApp(){
-
-  const nav=$("nav");
-
-  if(session.role==="official"){
-
-    nav.innerHTML=`
-
-      <button class="active"
-              onclick="showPage('dashboard',this)">
-        Dashboard
-      </button>
-
-      <button onclick="showPage('groups',this)">
-        Groups
-      </button>
-
-      <button onclick="showPage('security',this)">
-        Passwords / Codes
-      </button>
-
-      <button onclick="showPage('settings',this)">
-        Settings
-      </button>
-
-    `;
-
-    showPage("dashboard",nav.children[0]);
-
-  }
-
-
-  else if(session.role==="leader"){
-
-    nav.innerHTML=`
-
-      <button class="active"
-              onclick="showPage('leader',this)">
-        My Group
-      </button>
-
-      <button onclick="showPage('leaderSecurity',this)">
-        Change Group Code
-      </button>
-
-    `;
-
-    showPage("leader",nav.children[0]);
-
-  }
-
-
-  else{
-
-    nav.innerHTML=`
-
-      <button class="active"
-              onclick="showPage('participant',this)">
-        Participate
-      </button>
-
-    `;
-
-    showPage("participant",nav.children[0]);
-
-  }
-
-
-  brand();
-
-}
-
-
-/* =========================================================
-   PAGES
-========================================================= */
-
-function showPage(page,button){
-
-  document.querySelectorAll(".nav button")
-    .forEach(b=>b.classList.remove("active"));
-
-  if(button)
-    button.classList.add("active");
-
-
-  const c=$("content");
-
-
-  /* DASHBOARD */
-  if(page==="dashboard"){
-
-    c.innerHTML=`
-
-      <div class="card">
-
-        <h2>Official Dashboard</h2>
-
-        <p>
-          Welcome to the Official Team.
-        </p>
-
-        <p class="muted">
-          Official Team has administration access.
-        </p>
-
-      </div>
-
-
-      <div class="grid">
-
-        <div class="card">
-          <h3>Groups</h3>
-          <h2>${db.groups.length}</h2>
+        <!-- 4. GROUPS PAGE (OFFICIAL ONLY) -->
+        <div id="groups-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Manage Groups</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Group Name</label>
+                        <input type="text" id="group-name" placeholder="e.g. Red, Blue">
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Category</label>
+                        <select id="group-category-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Group Leader Password</label>
+                        <input type="password" id="group-password" placeholder="Set Password">
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="addGroup()">Add Group</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Group List</h3>
+                <table>
+                    <thead><tr><th>Group Name</th><th>Category</th><th>Password</th><th>Action</th></tr></thead>
+                    <tbody id="group-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="card">
-          <h3>Participants</h3>
-          <h2>${db.students.length}</h2>
+        <!-- 5. COMPETITIONS PAGE (OFFICIAL ONLY) -->
+        <div id="competitions-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Add Competition</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Competition Name</label>
+                        <input type="text" id="comp-name" placeholder="e.g. Folk Dance">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="comp-category-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="comp-gender">
+                            <option value="Mixed">Mixed</option>
+                            <option value="Boys">Boys</option>
+                            <option value="Girls">Girls</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Max Participants / Group</label>
+                        <input type="number" id="comp-max" value="1">
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="addCompetition()">Add Competition</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Competitions List</h3>
+                <table>
+                    <thead><tr><th>Name</th><th>Category</th><th>Gender</th><th>Max Limits</th><th>Action</th></tr></thead>
+                    <tbody id="comp-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
-      </div>
-
-    `;
-
-  }
-
-
-  /* GROUP MANAGEMENT */
-  else if(page==="groups"){
-
-    renderGroups();
-
-  }
-
-
-  /* SECURITY */
-  else if(page==="security"){
-
-    renderOfficialSecurity();
-
-  }
-
-
-  /* SETTINGS */
-  else if(page==="settings"){
-
-    c.innerHTML=`
-
-      <div class="card">
-
-        <h2>General Settings</h2>
-
-        <label>School Name</label>
-
-        <input
-          id="schoolNameInput"
-          value="${esc(db.settings.schoolName)}"
-        >
-
-        <label>Event Name</label>
-
-        <input
-          id="eventNameInput"
-          value="${esc(db.settings.eventName)}"
-        >
-
-        <button
-          onclick="saveGeneralSettings()">
-          Save Settings
-        </button>
-
-      </div>
-
-    `;
-
-  }
-
-
-  /* LEADER */
-  else if(page==="leader"){
-
-    const group=db.groups.find(
-      g=>g.id===session.groupId
-    );
-
-    if(!group){
-
-      c.innerHTML=`
-        <div class="card">
-          <h2>Group not found</h2>
-        </div>
-      `;
-
-      return;
-    }
-
-
-    c.innerHTML=`
-
-      <div class="card">
-
-        <h2>${esc(group.name)}</h2>
-
-        <p>
-          You are logged in as
-          <b>GROUP LEADER</b>.
-        </p>
-
-        <div class="info">
-          Only this group's information can be edited
-          from this login.
+        <!-- 6. STUDENTS PAGE -->
+        <div id="students-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Add Student</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <input type="text" id="student-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Admission No / ID</label>
+                        <input type="text" id="student-id">
+                    </div>
+                    <div class="form-group">
+                        <label>Class</label>
+                        <input type="text" id="student-class">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="student-gender">
+                            <option value="Boys">Boy</option>
+                            <option value="Girls">Girl</option>
+                        </select>
+                    </div>
+                    <div id="student-group-container" class="form-group">
+                        <label>Group</label>
+                        <select id="student-group-select"></select>
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="addStudent()">Save Student</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Student Directory & Chest Numbers</h3>
+                <table>
+                    <thead><tr><th>Chest No</th><th>Admission ID</th><th>Name</th><th>Class</th><th>Gender</th><th>Group</th><th>Action</th></tr></thead>
+                    <tbody id="student-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
-      </div>
-
-
-      <div class="card">
-
-        <h3>Group Information</h3>
-
-        <label>Group Name</label>
-
-        <input
-          id="myGroupName"
-          value="${esc(group.name)}"
-        >
-
-        <button
-          onclick="saveMyGroupName()">
-          Save Group Name
-        </button>
-
-      </div>
-
-    `;
-
-  }
-
-
-  /* LEADER SECURITY */
-  else if(page==="leaderSecurity"){
-
-    renderLeaderSecurity();
-
-  }
-
-
-  /* PARTICIPANT */
-  else if(page==="participant"){
-
-    c.innerHTML=`
-
-      <div class="card">
-
-        <h2>Participant Area</h2>
-
-        <p>
-          You entered without Student ID,
-          password or code.
-        </p>
-
-        <div class="info">
-          Participant access is open to everyone.
+        <!-- 7. REGISTRATION PAGE (GROUP LEADER ONLY) -->
+        <div id="registration-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Register Student for Competition</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Select Competition</label>
+                        <select id="reg-comp-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Student</label>
+                        <select id="reg-student-select"></select>
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="btn" onclick="registerStudent()">Register</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>My Group Registrations</h3>
+                <table>
+                    <thead><tr><th>Competition</th><th>Chest No</th><th>Student Name</th><th>Action</th></tr></thead>
+                    <tbody id="reg-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
-      </div>
-
-    `;
-
-  }
-
-}
-
-
-/* =========================================================
-   GROUPS
-========================================================= */
-
-function renderGroups(){
-
-  let html=`
-
-    <div class="card">
-
-      <h2>Add New Group</h2>
-
-      <label>Group Name</label>
-
-      <input
-        id="newGroupName"
-        placeholder="Example: Group 3"
-      >
-
-      <label>Group Code</label>
-
-      <input
-        id="newGroupPassword"
-        type="text"
-        inputmode="numeric"
-        autocomplete="off"
-        placeholder="Enter Group Code"
-      >
-
-      <button
-        class="blue"
-        onclick="addGroup()">
-        + Add Group
-      </button>
+        <!-- 8. MARKS & RESULTS MANAGEMENT (OFFICIAL ONLY) -->
+        <div id="marks-page" class="page" style="display:none;">
+            <div class="card">
+                <h3>Admin View: Participants & Entry</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Select Competition</label>
+                        <select id="marks-comp-select" onchange="loadParticipantsForMarks()"></select>
+                    </div>
+                </div>
+                <div id="marks-entry-area"></div>
+            </div>
+            <div class="card">
+                <h3>Publish Results</h3>
+                <table>
+                    <thead><tr><th>Competition</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="publish-table-body"></tbody>
+                </table>
+            </div>
+        </div>
 
     </div>
 
+    <script>
+        const DB_KEY = 'SCHOOL_ARTS_FEST_DB_V4';
+        let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
+            config: { officialPassword: 'admin', schoolName: 'GOVT HIGHER SECONDARY SCHOOL' },
+            categories: ['Sub Junior', 'Junior', 'Senior'],
+            groups: [
+                { name: 'Red', category: 'Junior', password: 'red' },
+                { name: 'Blue', category: 'Junior', password: 'blue' }
+            ],
+            competitions: [],
+            students: [],
+            registrations: [],
+            marks: [],
+            publishedComps: [],
+            chestCounter: 100
+        };
 
-    <div class="card">
+        function saveData() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 
-      <h2>All Groups</h2>
+        let currentUser = { role: null, group: null };
 
-  `;
+        function toggleLoginFields() {
+            const role = document.getElementById('login-role').value;
+            const passField = document.getElementById('password-field');
+            const groupField = document.getElementById('group-select-field');
 
+            if (role === 'participant') {
+                passField.style.display = 'none';
+                groupField.style.display = 'none';
+            } else if (role === 'group_leader') {
+                passField.style.display = 'block';
+                groupField.style.display = 'block';
+                const grpSelect = document.getElementById('login-group');
+                grpSelect.innerHTML = db.groups.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+            } else { // official
+                passField.style.display = 'block';
+                groupField.style.display = 'none';
+            }
+        }
 
-  if(db.groups.length===0){
+        function handleLogin() {
+            const role = document.getElementById('login-role').value;
+            const pass = document.getElementById('login-password').value.trim();
 
-    html+=`
-      <p class="muted">
-        No groups added yet.
-      </p>
-    `;
-
-  }
-
-
-  db.groups.forEach((g,index)=>{
-
-    html+=`
-
-      <div class="listItem">
-
-        <b>${esc(g.name)}</b>
-
-        <br>
-
-        <span class="badge">
-          Group ${index+1}
-        </span>
-
-        <br><br>
-
-        <button
-          onclick="changeGroupCode('${g.id}')">
-          Change Code
-        </button>
-
-        <button
-          class="red"
-          onclick="deleteGroup('${g.id}')">
-          Delete
-        </button>
-
-      </div>
-
-    `;
-
-  });
-
-
-  html+=`</div>`;
-
-  $("content").innerHTML=html;
-
-}
-
-
-/* =========================================================
-   ADD GROUP
-========================================================= */
-
-function addGroup(){
-
-  const name=$("newGroupName").value.trim();
-
-  const password=$("newGroupPassword").value.trim();
-
-
-  if(!name){
-
-    toast("Enter Group Name");
-
-    $("newGroupName").focus();
-
-    return;
-  }
-
-
-  if(!password){
-
-    toast("Enter Group Code");
-
-    $("newGroupPassword").focus();
-
-    return;
-  }
-
-
-  db.groups.push({
-
-    id:uid(),
-
-    name:name,
-
-    password:password
-
-  });
-
-
-  saveDB();
-
-  toast("Group added successfully");
-
-  renderGroups();
-
-}
-
-
-/* =========================================================
-   CHANGE GROUP CODE - OFFICIAL
-===============================================
+            if (role === 'official') {
+                if (pass !== db.config.officialPassword) {
+                    alert('Invalid Password! Default passcode: admin');
+                    return;
+                }
+                currentUser = { role: 'official', group: null };
+            } else if (role === 'group_leader') {
+                const groupName = document.getElementById('login-group').value;
+                const grp = db.groups.find(g => g.name === groupName);
+                if (!grp || grp.password !== pass) {
+      
